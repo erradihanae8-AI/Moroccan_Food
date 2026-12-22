@@ -105,3 +105,17 @@ chatInput.addEventListener("keydown", function(event) {
     }
 
 });
+
+const chatbotToggle = document.getElementById("chatbotToggle");
+const chatbotWindow = document.getElementById("chatbotWindow");
+const closeChatbot = document.getElementById("closeChatbot");
+
+chatbotToggle.addEventListener("click", () => {
+    const isHidden = chatbotWindow.classList.toggle("hidden");
+    chatbotToggle.setAttribute("aria-expanded", String(!isHidden));
+});
+
+closeChatbot.addEventListener("click", () => {
+    chatbotWindow.classList.add("hidden");
+    chatbotToggle.setAttribute("aria-expanded", "false");
+});

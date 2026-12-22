@@ -89,7 +89,7 @@ function createRecipeCard(recipe) {
 
     const detailsButton = document.createElement("button");
     detailsButton.className = "details-btn";
-    detailsButton.textContent = "View details";
+    detailsButton.textContent = "Voir les détails";
     detailsButton.addEventListener("click", () => {
         openRecipeDetails(recipe.id);
     });
@@ -98,7 +98,7 @@ function createRecipeCard(recipe) {
     favoriteButton.className = "favorite-btn";
     favoriteButton.textContent = isFavorite
         ? " Ajouté aux favoris"
-        : " Add to favorites";
+        : " Ajouté aux favoris";
 
     favoriteButton.setAttribute(
         "aria-pressed",

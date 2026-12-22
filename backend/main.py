@@ -10,11 +10,14 @@ from fastapi.middleware.cors import CORSMiddleware
 # Load environment variables
 load_dotenv()
 
+# Initialize FastAPI
 app = FastAPI(
     title="Moroccan Food Vault API",
     description="AI assistant for Moroccan cuisine",
     version="1.0.0"
 )
+
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -28,24 +31,28 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Define the request structure
+# Define request structure
 class ChatRequest(BaseModel):
     message: str
 
+
+# Home endpoint
 @app.get("/")
 def home():
     return {
         "message": "Welcome to Moroccan Food Vault API!"
     }
 
+
+# Health endpoint
 @app.get("/health")
 def health_check():
     return {
         "status": "API is running"
     }
 
-# Chat endpoint connected to OpenAI
 
+# Chat endpoint connected to Groq
 @app.post("/chat")
 def chat(request: ChatRequest):
 
@@ -71,7 +78,7 @@ def chat(request: ChatRequest):
 
         response = client.chat.completions.create(
             model="openai/gpt-oss-20b",
-            messages=[
+           messages=[
                 {
                     "role": "system",
                     "content": (

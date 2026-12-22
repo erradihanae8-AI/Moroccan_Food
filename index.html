@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,19 +9,27 @@
     <title>Trésors de la cuisine marocaine</title>
 
     <link rel="stylesheet" href="style.css">
+
     <script src="data.js" defer></script>
     <script src="recommendation.js" defer></script>
     <script src="app.js" defer></script>
     <script src="chatbot.js" defer></script>
 </head>
+
 <body>
 
-    
+    <!-- Header -->
     <header class="header">
+
         <div class="brand">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa5zkDfZjiDlz8tmY4JYYzFul6pdlPpuDFG7rjmnxz4g&s=10" alt="Logo Trésors de la cuisine marocaine">
-    <h1>Trésors de la cuisine marocaine</h1>
-</div>
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa5zkDfZjiDlz8tmY4JYYzFul6pdlPpuDFG7rjmnxz4g&s=10"
+                alt="Logo Trésors de la cuisine marocaine"
+            >
+
+            <h1>Trésors de la cuisine marocaine</h1>
+        </div>
+
         <p>Découvrez les saveurs authentiques du Maroc</p>
 
         <input
@@ -29,92 +38,74 @@
             placeholder="Rechercher un plat marocain..."
             aria-label="Rechercher un plat marocain"
         >
+
     </header>
 
+
+    <!-- Main Content -->
     <main>
-       
+
+        <!-- Hero Section -->
         <section class="hero">
+
             <h2>Un voyage au cœur des saveurs marocaines</h2>
+
             <p>
                 Explorez les recettes traditionnelles, découvrez leurs histoires
                 et célébrez la richesse du patrimoine culinaire marocain.
             </p>
+
         </section>
-        
-<!-- AI Features Section -->
-<section class="ai-section" id="aiFeatures">
-
-    <div class="ai-header">
-        <h2>Discover Moroccan Cuisine with AI </h2>
-        <p>
-            Your intelligent assistant to explore,
-            discover and create Moroccan recipes.
-        </p>
-    </div>
-
-    <!-- AI Food Assistant -->
-    <div class="ai-feature" id="chatbotSection">
-        <h3> AI Food Assistant</h3>
-        <p>Ask our AI assistant anything about Moroccan cuisine.</p>
-
-        <div id="chatMessages" class="chat-messages"></div>
-
-        <div class="chat-input">
-            <input
-                type="text"
-                id="chatInput"
-                placeholder="Ask me about Moroccan recipes..."
-            >
-
-            <button id="sendChatBtn">Send</button>
-        </div>
-    </div>
-
-    <!-- Smart Recipe Recommendation -->
-    <div class="ai-feature" id="recommendationSection">
-        <h3> Smart Recipe Finder</h3>
-        <p>Discover recipes based on your available ingredients.</p>
-
-        <input
-            type="text"
-            id="ingredientsInput"
-            placeholder="Ex: potatoes, eggs, tomatoes"
-        >
-
-        <button id="recommendBtn">
-            Find Recipes
-        </button>
-
-        <div id="recommendationsResult"></div>
-    </div>
-
-    <!-- AI Food Recognition -->
-    <div class="ai-feature" id="recognitionSection">
-        <h3> AI Food Recognition</h3>
-        <p>Upload a picture to identify a Moroccan dish.</p>
-
-        <input
-            type="file"
-            id="foodImageInput"
-            accept="image/*"
-        >
-
-        <div id="imagePreview"></div>
-
-        <button id="recognizeBtn">
-            Identify Dish
-        </button>
-
-        <div id="recognitionResult"></div>
-    </div>
-
-</section>
 
 
+        <!-- AI Features Section -->
+        <section class="ai-section" id="aiFeatures">
+
+            <div class="ai-header">
+
+                <h2>Découvrez la cuisine marocaine grâce à l'IA</h2>
+
+                <p>
+                    Votre assistant intelligent pour explorer,
+                    découvrir et créer des recettes marocaines.
+                </p>
+
+            </div>
+
+
+            <!-- Smart Recipe Recommendation -->
+            <div class="ai-feature" id="recommendationSection">
+
+                <h3>Moteur de recherche de recettes intelligent</h3>
+
+                <p>
+                    Découvrez des recettes adaptées aux ingrédients dont vous disposez.
+                </p>
+
+                <input
+                    type="text"
+                    id="ingredientsInput"
+                    placeholder="Ex: potatoes, eggs, tomatoes"
+                >
+
+                <button id="recommendBtn">
+                    Trouver des recettes
+                </button>
+
+                <div id="recommendationsResult"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recipe Catalog -->
         <section class="catalog-controls">
+
             <h2>Explorez nos recettes</h2>
 
             <div id="categoryFilters" class="category-filters">
+
                 <button class="filter-btn active" data-category="all">
                     Toutes les recettes
                 </button>
@@ -142,52 +133,154 @@
                 <button class="filter-btn" data-category="Petit-déjeuner">
                     Petits-déjeuners
                 </button>
+
             </div>
 
-            <label for="sortSelect">Trier les recettes :</label>
+            <label for="sortSelect">
+                Trier les recettes :
+            </label>
 
             <select id="sortSelect">
+
                 <option value="default">Ordre par défaut</option>
                 <option value="title">Nom (A–Z)</option>
                 <option value="time">Temps de préparation</option>
+
             </select>
+
         </section>
 
-        
+
+        <!-- Recipes -->
         <section class="recipes-section" aria-label="Recettes marocaines">
+
             <div id="recipesGrid" class="recipes-grid"></div>
 
             <p id="emptyMessage" hidden>
                 Aucune recette trouvée. Essayez une autre recherche.
             </p>
+
         </section>
 
+
+        <!-- Favorites -->
         <section class="favorites-section">
-            <h2>  Mes recettes favorites</h2>
+
+            <h2>Mes recettes favorites</h2>
+
             <div id="favoritesGrid" class="recipes-grid"></div>
+
         </section>
+
     </main>
 
+
+    <!-- Recipe Modal -->
     <div id="recipeModal" class="modal" aria-hidden="true">
+
         <div
             class="modal-content"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modalTitle"
         >
+
             <button
                 id="closeModal"
                 class="close-btn"
                 aria-label="Fermer les détails"
-            >&times;</button>
+            >
+                &times;
+            </button>
 
             <div id="modalBody"></div>
+
         </div>
+
     </div>
 
+
+    <!-- Footer -->
     <footer class="footer">
+
         <p>Un hommage aux saveurs et aux traditions du Maroc.</p>
+
     </footer>
+
+
+    <!-- Floating AI Chatbot -->
+    <div class="chatbot-widget">
+
+        <!-- Chatbot Icon -->
+        <button
+            id="chatbotToggle"
+            class="chatbot-toggle"
+            aria-label="Open AI assistant"
+            aria-expanded="false"
+            aria-controls="chatbotWindow"
+        >
+            💬
+        </button>
+
+
+        <!-- Chatbot Window -->
+        <div
+            id="chatbotWindow"
+            class="chatbot-window hidden"
+            aria-label="Moroccan AI Assistant"
+        >
+
+            <!-- Chatbot Header -->
+            <div class="chatbot-header">
+
+                <div>
+                    <h3>Assistant IA marocain </h3>
+                    <span>En ligne · À votre service</span>
+                </div>
+
+                <button
+                    id="closeChatbot"
+                    aria-label="Close chatbot"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="chat-message bot">
+                    Salam! 👋 Bienvenue sur Moroccan Food Vault.
+                    Comment puis-je vous aider à découvrir la cuisine marocaine ?
+                </div>
+
+            </div>
+
+
+            <!-- Chat Input -->
+            <div class="chat-input">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="N'hésitez pas à demander des recettes marocaines…"
+                    aria-label="Votre message"
+                >
+
+                <button
+                    id="sendChatBtn"
+                    aria-label="Send message"
+                >
+                    ➤
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
