@@ -1,0 +1,9 @@
+# Secret API keys
+backend/.env
+
+# Python virtual environment
+backend/venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
